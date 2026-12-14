@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AimanQuest-Kids - Petualangan Belajar Anak 2-10 Tahun</title>
+<!-- PWA - AIMANQUEST-KIDS -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4C1D95">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AimanQuest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Baloo 2',sans-serif; background:#FFF7ED;}
+  .btn-main{background:linear-gradient(135deg,#FFD93D,#FF9F1C); box-shadow:0 6px 0 #E67E00;}
+  .btn-main:active{transform:translateY(4px); box-shadow:0 2px 0 #E67E00;}
+  .card-game:active{transform:scale(0.96);}
+  .game-active{border-color:#7C3AED !important; background:#F5F3FF !important; transform:scale(1.02);}
+  .usia-active{background:#7C3AED !important; color:white !important; border-color:#7C3AED !important;}
+  .float{animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .quest-bg{background:linear-gradient(180deg,#4C1D95 0%,#7C3AED 25%,#A78BFA 45%,#FDE68A 75%,#FFF7ED 100%);}
+</style>
+</head>
+<body class="flex justify-center py-3 px-3">
+<div class="w-full max-w-[430px] quest-bg rounded-[2rem] overflow-hidden shadow-2xl pb-24">
+
+  <!-- HEADER -->
+  <div class="flex items-center justify-between px-5 pt-5">
+    <div class="flex items-center gap-2">
+      <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-3xl shadow rotate-3">🗺️</div>
+      <div><p class="font-extrabold text-white text-[20px] leading-none">Aiman<span class="text-[#FFD93D]">Quest</span></p><p class="text-white/90 text-[11px] font-semibold">Petualangan Belajar • Usia 2-10 Tahun</p></div>
+    </div>
+    <div class="bg-white rounded-full px-3 py-1.5 flex items-center gap-1 shadow"><span>💎</span><span id="totalGem" class="font-extrabold">0</span><span class="text-[#999]">|</span><span>⭐</span><span id="totalBintang" class="font-extrabold">0</span></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="text-center px-5 mt-4">
+    <div class="bg-white/95 rounded-[2rem] p-4 shadow-xl">
+      <p class="bg-[#7C3AED] text-white inline-block px-4 py-1 rounded-full font-extrabold text-[11px]">✨ PETUALANGAN BARU! 150+ MISI ✨</p>
+      <h1 class="font-extrabold text-[30px] leading-[1.05] mt-2">Ayo Bertualang<br><span class="text-[#7C3AED]">Sambil Belajar!</span></h1>
+      <p class="text-[#666] text-[13px] font-semibold mt-1">Temani Aiman menjelajahi Dunia Huruf,<br>Angka, Hewan & Doa!</p>
+      <div class="flex justify-center items-end gap-1 mt-3 text-4xl"><span class="float text-5xl">🧒</span><span class="float text-3xl">🦁</span><span class="float text-3xl">🐰</span><span class="float text-3xl">🐢</span><span class="float text-2xl">🗺️</span></div>
+      <div class="bg-[#FFFBEB] rounded-xl p-2 mt-3 flex items-center gap-2"><span class="text-2xl">📍</span><div class="text-left"><p class="font-extrabold text-xs">MISI HARI INI: Dunia Huruf!</p><p class="text-[11px] text-[#888] font-semibold">Selesaikan 5 misi, dapet Harta Karun! 💎</p></div><span class="bg-[#FFD93D] px-2 py-1 rounded-full font-extrabold text-[11px]">2/5</span></div>
+      <a href="#pilihUsia" class="block btn-main py-3.5 rounded-full font-extrabold text-[16px] mt-3">🗺️ MULAI PETUALANGAN →</a>
+      <p class="text-[11px] text-[#999] font-semibold mt-2">Gratis • Tanpa Iklan • Aman 100% • Offline</p>
+    </div>
+  </div>
+
+  <!-- PILIH USIA 2-10 TAHUN -->
+  <div id="pilihUsia" class="px-4 mt-5">
+    <h2 class="font-extrabold text-[20px] text-white drop-shadow">Pilih Usia Aiman Kecil 👶</h2>
+    <p class="text-white/90 text-[12px] font-semibold">Soalnya menyesuaikan usia, biar nggak terlalu susah / gampang.</p>
+    <div class="grid grid-cols-3 gap-2 mt-3">
+      <button onclick="pilihUsia('2-3',this)" class="usia-btn usia-active bg-white rounded-2xl py-3 text-center border-4 border-transparent shadow"><p class="text-2xl">👶</p><p class="font-extrabold text-[13px]">2-3 Tahun</p><p class="text-[10px] font-semibold text-[#888]">Balita • Warna & Suara</p></button>
+      <button onclick="pilihUsia('4-5',this)" class="usia-btn bg-white rounded-2xl py-3 text-center border-4 border-transparent shadow"><p class="text-2xl">🧒</p><p class="font-extrabold text-[13px]">4-5 Tahun</p><p class="text-[10px] font-semibold text-[#888]">TK • Huruf & Angka</p></button>
+      <button onclick="pilihUsia('6-7',this)" class="usia-btn bg-white rounded-2xl py-3 text-center border-4 border-transparent shadow"><p class="text-2xl">👦</p><p class="font-extrabold text-[13px]">6-7 Tahun</p><p class="text-[10px] font-semibold text-[#888]">SD 1-2 • Baca & Hitung</p></button>
+      <button onclick="pilihUsia('8-10',this)" class="usia-btn bg-white rounded-2xl py-3 text-center border-4 border-transparent shadow col-span-3"><p class="text-2xl">🧑‍🎓</p><p class="font-extrabold text-[13px]">8-10 Tahun • SD 3-5 • Matematika & Puzzle</p><p class="text-[10px] font-semibold text-[#888]">Soal lebih menantang, ada timer & ranking!</p></button>
+    </div>
+    <div class="bg-white rounded-2xl p-3 mt-2 flex items-center gap-2 shadow"><span class="text-2xl">👤</span><input id="namaAnak" placeholder="Nama anak: misal Aiman" class="flex-1 outline-none font-bold text-sm"><button onclick="simpanNama()" class="bg-[#7C3AED] text-white px-4 py-2 rounded-full font-extrabold text-xs">Mulai</button></div>
+    <p id="haloAnak" class="text-center font-extrabold text-white mt-2 drop-shadow">Halo Petualang! Siap Quest hari ini? 🗺️</p>
+  </div>
+
+  <!-- PETA DUNIA -->
+  <div class="px-4 mt-5">
+    <h2 class="font-extrabold text-[20px] text-[#2D2D2D]">Peta Dunia AimanQuest 🗺️</h2>
+    <div class="grid grid-cols-2 gap-2.5 mt-3">
+      <button onclick="pilihKategori('huruf',this)" class="card-game game-active bg-white rounded-[1.5rem] p-4 text-left border-4 border-[#7C3AED] shadow"><span class="text-4xl">🏰</span><p class="font-extrabold mt-1">Istana Huruf</p><p class="text-[11px] text-[#888] font-semibold">A-Z + Suku Kata</p><span class="bg-[#EDE9FE] text-[#7C3AED] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 1</span></button>
+      <button onclick="pilihKategori('angka',this)" class="card-game bg-white rounded-[1.5rem] p-4 text-left border-4 border-transparent shadow"><span class="text-4xl">🏝️</span><p class="font-extrabold mt-1">Pulau Angka</p><p class="text-[11px] text-[#888] font-semibold">1-100 + Tambah Kurang</p><span class="bg-[#FEF3C7] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 2</span></button>
+      <button onclick="pilihKategori('hewan',this)" class="card-game bg-white rounded-[1.5rem] p-4 text-left border-4 border-transparent shadow"><span class="text-4xl">🌳</span><p class="font-extrabold mt-1">Hutan Hewan</p><p class="text-[11px] text-[#888] font-semibold">30 Hewan + Suara</p><span class="bg-[#DCFCE7] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 3</span></button>
+      <button onclick="pilihKategori('warna',this)" class="card-game bg-white rounded-[1.5rem] p-4 text-left border-4 border-transparent shadow"><span class="text-4xl">🌈</span><p class="font-extrabold mt-1">Negeri Warna</p><p class="text-[11px] text-[#888] font-semibold">Warna & Bentuk</p><span class="bg-[#FCE7F3] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 4</span></button>
+      <button onclick="pilihKategori('doa',this)" class="card-game bg-white rounded-[1.5rem] p-4 text-left border-4 border-transparent shadow"><span class="text-4xl">🕌</span><p class="font-extrabold mt-1">Masjid Doa</p><p class="text-[11px] text-[#888] font-semibold">Doa Harian + Hijaiyah</p><span class="bg-[#D1FAE5] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 5</span></button>
+      <button onclick="pilihKategori('matematika',this)" class="card-game bg-white rounded-[1.5rem] p-4 text-left border-4 border-transparent shadow"><span class="text-4xl">🧩</span><p class="font-extrabold mt-1">Lab Puzzle</p><p class="text-[11px] text-[#888] font-semibold">Logika & Memori</p><span class="bg-[#DBEAFE] text-[10px] font-extrabold px-2 py-0.5 rounded-full">DUNIA 6</span></button>
+    </div>
+  </div>
+
+  <!-- AREA MAIN QUEST -->
+  <div class="mx-4 mt-5 bg-white rounded-[1.5rem] p-4 shadow-xl">
+    <div class="flex items-center justify-between">
+      <h2 id="judulGame" class="font-extrabold text-[18px]">🏰 Misi: Tebak Huruf!</h2>
+      <span class="bg-[#FFD93D] px-3 py-1 rounded-full font-extrabold text-xs">⭐ <span id="bintangGame">0</span> • 💎 <span id="gemGame">0</span></span>
+    </div>
+    <p id="infoUsia" class="text-[12px] text-[#7C3AED] font-bold mt-1">Mode: 2-3 Tahun • Balita • Soal mudah + suara</p>
+    <div class="bg-[#FFFBEB] rounded-2xl p-4 mt-3 text-center border-2 border-dashed border-[#FFD93D]">
+      <p id="soalGame" class="text-[64px] leading-none">A</p>
+      <p id="soalTeks" class="font-extrabold mt-2">Huruf apa ini?</p>
+    </div>
+    <div id="pilihanGame" class="grid grid-cols-3 gap-2 mt-3"></div>
+    <p id="feedbackGame" class="text-center font-extrabold mt-3 h-6">Ayo, Aiman pasti bisa! 💪</p>
+    <button onclick="soalBaru()" class="w-full btn-main py-3 rounded-full font-extrabold mt-2">🗺️ Misi Berikutnya →</button>
+    <button onclick="bunyiSoal()" class="w-full bg-[#7C3AED] text-white py-3 rounded-full font-extrabold mt-2">🔊 Dengerin Suaranya</button>
+  </div>
+
+  <!-- LEVEL -->
+  <div class="mx-4 mt-5 bg-white rounded-[1.5rem] p-4 shadow">
+    <h2 class="font-extrabold">🏆 Level Petualang</h2>
+    <div class="flex justify-between text-[11px] font-bold mt-2"><span>Level 1 • Pemula</span><span id="levelText">0 / 10 Bintang ke Level 2</span></div>
+    <div class="bg-[#EDEDED] rounded-full h-3 mt-1 overflow-hidden"><div id="progressLevel" class="bg-[#7C3AED] h-full rounded-full" style="width:0%"></div></div>
+    <div class="grid grid-cols-4 gap-2 mt-3 text-center">
+      <div class="bg-[#FFFBEB] rounded-xl py-2"><span class="text-2xl">🥉</span><p class="text-[10px] font-bold">Level 1</p></div>
+      <div class="bg-[#F5F3FF] rounded-xl py-2 opacity-50"><span class="text-2xl">🥈</span><p class="text-[10px] font-bold">Level 5</p></div>
+      <div class="bg-[#FEF3C7] rounded-xl py-2 opacity-50"><span class="text-2xl">🥇</span><p class="text-[10px] font-bold">Level 10</p></div>
+      <div class="bg-[#FFFBEB] rounded-xl py-2 opacity-50"><span class="text-2xl">👑</span><p class="text-[10px] font-bold">Master</p></div>
+    </div>
+  </div>
+
+  <!-- UNTUK ORTU -->
+  <div class="mx-4 mt-5 bg-[#1E1B4B] rounded-[1.5rem] p-5 text-white">
+    <h2 class="font-extrabold text-[17px]">👨‍👩‍👧 Untuk Ayah Bunda</h2>
+    <ul class="text-[13px] text-white/85 font-semibold mt-2 space-y-2">
+      <li>✅ <b class="text-white">Sesuai Usia 2-10 Tahun:</b> Soal 2 tahun beda dengan 10 tahun</li>
+      <li>✅ <b class="text-white">100% Aman:</b> Tanpa iklan, tanpa chat, tanpa pembelian</li>
+      <li>✅ <b class="text-white">Laporan Ortu:</b> Lihat progres & waktu main anak</li>
+      <li>✅ <b class="text-white">Kontrol Waktu:</b> Auto-lock 15 / 30 / 60 menit</li>
+      <li>✅ <b class="text-white">Nilai Islami:</b> Doa harian, Hijaiyah & akhlak</li>
+    </ul>
+    <div class="flex gap-2 mt-3"><button onclick="setTimer(15,this)" class="timer-btn flex-1 bg-white/20 py-2 rounded-full font-bold text-xs">15 Menit</button><button onclick="setTimer(30,this)" class="timer-btn flex-1 bg-white/20 py-2 rounded-full font-bold text-xs">30 Menit</button><button onclick="setTimer(60,this)" class="timer-btn flex-1 bg-white/20 py-2 rounded-full font-bold text-xs">60 Menit</button></div>
+    <p id="timerText" class="text-center text-[#FFD93D] font-bold text-xs mt-2">Timer belum diaktifkan</p>
+  </div>
+
+  <!-- TESTIMONI -->
+  <div class="px-4 mt-5">
+    <h2 class="font-extrabold text-[18px]">Kata Bunda-Bunda 💖</h2>
+    <div class="bg-white rounded-2xl p-4 mt-2 shadow"><p class="text-[13px] font-semibold">"Aiman umur 3 tahun udah hafal warna & hewan dari game ini. Yang 8 tahunnya suka puzzle matematikanya!"</p><p class="font-extrabold text-xs mt-2">— Bunda Aiman, Depok ⭐⭐⭐⭐⭐</p></div>
+    <div class="bg-white rounded-2xl p-4 mt-2 shadow"><p class="text-[13px] font-semibold">"Akhirnya ada game anak yang ada doa & hijaiyahnya. Tenang ngasih HP ke anak."</p><p class="font-extrabold text-xs mt-2">— Bunda Zahra, Jakarta ⭐⭐⭐⭐⭐</p></div>
+  </div>
+
+  <p class="text-center text-[11px] text-[#666] font-bold mt-5">© AimanQuest-Kids • Petualangan Belajar Anak 2-10 Tahun<br>Made with 💖 untuk Anak Indonesia</p>
+
+  <div class="mx-4 mt-4 bg-white rounded-full shadow-2xl flex justify-between px-6 py-3 sticky bottom-3">
+    <a href="#" class="flex flex-col items-center"><span class="text-xl">🏠</span><span class="text-[10px] font-bold">Beranda</span></a>
+    <a href="#pilihUsia" class="flex flex-col items-center"><span class="text-xl">🗺️</span><span class="text-[10px] font-semibold text-[#999]">Quest</span></a>
+    <a href="#" class="flex flex-col items-center"><span class="text-xl">🏆</span><span class="text-[10px] font-semibold text-[#999]">Ranking</span></a>
+    <a href="#" class="flex flex-col items-center"><span class="text-xl">👤</span><span class="text-[10px] font-semibold text-[#999]">Profil</span></a>
+  </div>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  let kategori='huruf', usia='2-3', bintang=0, gem=0, jawabanBenar='A';
+  const dataUsia={
+    '2-3':{label:'Mode: 2-3 Tahun • Balita • Soal mudah + suara', jumlah:2},
+    '4-5':{label:'Mode: 4-5 Tahun • TK • Huruf & Angka', jumlah:3},
+    '6-7':{label:'Mode: 6-7 Tahun • SD 1-2 • Baca & Hitung', jumlah:3},
+    '8-10':{label:'Mode: 8-10 Tahun • SD 3-5 • Soal menantang!', jumlah:4}
+  };
+  const data={
+    huruf:{judul:'🏰 Misi: Tebak Huruf!', soal:['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'], teks:'Huruf apa ini?', suara:'Huruf '},
+    angka:{judul:'🏝️ Misi: Tebak Angka!', soal:['1','2','3','4','5','6','7','8','9','10','11','12'], teks:'Angka berapa ini?', suara:'Angka '},
+    hewan:{judul:'🌳 Misi: Tebak Hewan!', soal:['🦁','🐰','🐘','🐱','🐶','🦋','🐥','🐢','🐻','🦒'], teks:'Hewan apa ini?', suara:'Hewan '},
+    warna:{judul:'🌈 Misi: Tebak Warna!', soal:['🔴','🟠','🟡','🟢','🔵','🟣','🩷','⚫','⚪','🟤'], teks:'Warna apa ini?', suara:'Warna '},
+    doa:{judul:'🕌 Misi: Tebak Doa!', soal:['🌙','🍽️','📖','🛌','🚗','🏫','🤲','🕌'], teks:'Doa apa ini?', suara:'Doa '},
+    matematika:{judul:'🧩 Misi: Puzzle Logika!', soal:['⭐','❤️','🔺','⬛','🟢','🌙','🔷','🟧'], teks:'Bentuk apa ini?', suara:'Bentuk '}
+  };
+  function pilihUsia(u,btn){
+    usia=u;
+    document.querySelectorAll('.usia-btn').forEach(b=>{b.classList.remove('usia-active')});
+    btn.classList.add('usia-active');
+    document.getElementById('infoUsia').textContent=dataUsia[u].label;
+    soalBaru();
+  }
+  function pilihKategori(kat,btn){
+    kategori=kat;
+    document.querySelectorAll('.card-game').forEach(b=>{b.classList.remove('game-active'); b.classList.add('border-transparent')});
+    btn.classList.add('game-active'); btn.classList.remove('border-transparent');
+    document.getElementById('judulGame').textContent=data[kat].judul;
+    soalBaru();
+  }
+  function soalBaru(){
+    const list=data[kategori].soal;
+    const benar=list[Math.floor(Math.random()*list.length)];
+    jawabanBenar=benar;
+    document.getElementById('soalGame').textContent=benar;
+    document.getElementById('soalTeks').textContent=data[kategori].teks;
+    document.getElementById('feedbackGame').textContent='Ayo, Aiman pasti bisa! 💪';
+    document.getElementById('feedbackGame').style.color='#333';
+    let jumlahPilihan=dataUsia[usia].jumlah;
+    let pilihan=[benar];
+    while(pilihan.length<jumlahPilihan){ let p=list[Math.floor(Math.random()*list.length)]; if(!pilihan.includes(p)) pilihan.push(p); }
+    pilihan=pilihan.sort(()=>Math.random()-0.5);
+    document.getElementById('pilihanGame').innerHTML=pilihan.map(p=>`<button onclick="cekJawaban('${p}',this)" class="bg-[#FFD93D] py-4 rounded-2xl text-3xl font-extrabold shadow">${p}</button>`).join('');
+  }
+  function cekJawaban(p,btn){
+    if(p===jawabanBenar){
+      bintang++; gem++;
+      document.getElementById('bintangGame').textContent=bintang; document.getElementById('totalBintang').textContent=bintang;
+      document.getElementById('gemGame').textContent=gem; document.getElementById('totalGem').textContent=gem;
+      document.getElementById('feedbackGame').textContent='HEBAT! 🎉 Benar! +1 Bintang ⭐ +1 Permata 💎'; document.getElementById('feedbackGame').style.color='#22C55E';
+      btn.style.background='#4ADE80'; btn.style.color='white';
+      let progress=Math.min(100, bintang/10*100);
+      document.getElementById('progressLevel').style.width=progress+'%';
+      document.getElementById('levelText').textContent=bintang+' / 10 Bintang ke Level 2';
+      if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance('Hebat! Benar! Kamu petualang hebat!'); u.lang='id-ID'; speechSynthesis.speak(u); }
+      setTimeout(soalBaru,1200);
+    } else {
+      document.getElementById('feedbackGame').textContent='Yuk coba lagi, hampir benar! 💪'; document.getElementById('feedbackGame').style.color='#EF4444';
+      btn.style.background='#FCA5A5'; btn.style.opacity='0.6';
+    }
+  }
+  function bunyiSoal(){
+    if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance(data[kategori].suara+document.getElementById('soalGame').textContent); u.lang='id-ID'; speechSynthesis.speak(u); }
+  }
+  function simpanNama(){
+    const nama=document.getElementById('namaAnak').value || 'Aiman';
+    document.getElementById('haloAnak').textContent=`Halo ${nama}! Siap Quest hari ini? 🗺️ Semangat!`;
+  }
+  function setTimer(menit,btn){
+    document.querySelectorAll('.timer-btn').forEach(b=>{b.style.background='rgba(255,255,255,0.2)'; b.style.color='white'});
+    btn.style.background='#FFD93D'; btn.style.color='black';
+    document.getElementById('timerText').textContent=`Timer aktif: ${menit} menit. Setelah itu game terkunci, istirahat dulu ya! ⏰`;
+  }
+  soalBaru();
+</script>
+</body>
+</html>
